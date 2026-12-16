@@ -1,0 +1,25 @@
+LIVETUNE PRO v4 - INTERFAZ ADVANCED LIVE + MOTOR CORREGIDO
+==========================================================
+
+NOVEDADES EN v4:
+- Interfaz completamente redisenada (1040x620) fiel a AutoTune Advanced Live:
+  * Teclado visual de 2 octavas en capsulas (sostenidos arriba, naturales abajo)
+    con degradado lateral e iluminacion cian en vivo al cantar.
+  * Medidor de cents con corchetes dinamicos [ ] de Flex Tune.
+  * Potenciometros metalicos oscuros con halo neon (cian, violeta y lima)
+    y badges digitales para Retune Speed, Humanize y Flex Tune.
+  * Switch deslizante Modern / Classic, boton circular de Power/Bypass
+    y enlace Transpose <-> Formant.
+- Motor DSP v3 integrado: ventana YIN 1024 muestras (corrige perfecto en G# Major
+  y notas graves hasta 65 Hz), DVA Vibrato Preserve/Cut-Boost y AutoKey Listen.
+
+COMO SUBIRLO A TU REPOSITORIO NUEVO EN GITHUB:
+1. Descomprime LiveTunePro-v4.zip y abre la carpeta "LiveTunePro".
+2. En tu repositorio nuevo de GitHub: "Add file" -> "Upload files".
+3. Arrastra TODO lo que esta adentro de "LiveTunePro" (asegurate de incluir
+   la carpeta ".github", la carpeta "src" y "CMakeLists.txt") y pulsa "Commit changes".
+4. Ve a "Actions", espera 3-5 minutos hasta el check verde y descarga
+   "LiveTune-Pro-v4-Windows-VST3" desde "Artifacts".
+5. Borra cualquier version vieja de "LiveTune Pro.vst3" en:
+   C:\Program Files\Common Files\VST3\
+   y pega la nueva carpeta "LiveTune Pro.vst3".

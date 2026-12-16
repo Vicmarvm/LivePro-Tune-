@@ -1,0 +1,40 @@
+name: Compilar LiveTune Pro v4 (Windows VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar proyecto con CMake (descarga JUCE 8)
+        shell: pwsh
+        run: |
+          if (Test-Path "LiveTunePro/CMakeLists.txt") { Set-Location LiveTunePro }
+          cmake -B build -A x64 -DLIVETUNE_COPY_AFTER_BUILD=OFF
+
+      - name: Compilar VST3 y Standalone (Release)
+        shell: pwsh
+        run: |
+          if (Test-Path "LiveTunePro/CMakeLists.txt") { Set-Location LiveTunePro }
+          cmake --build build --config Release --parallel
+
+      - name: Verificar archivos generados
+        shell: pwsh
+        run: |
+          Get-ChildItem -Recurse -Path . -Include *.vst3,*.exe | Select-Object FullName
+
+      - name: Empaquetar y subir VST3 compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveTune-Pro-v4-Windows-VST3
+          path: |
+            **/LiveTunePro_artefacts/Release/VST3/
+            **/LiveTunePro_artefacts/Release/Standalone/
+          if-no-files-found: error
